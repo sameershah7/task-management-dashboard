@@ -1,0 +1,138 @@
+.overview-heading h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--color-text);
+    font-weight: var(--font-weight-heading);
+}
+
+.overview-heading p {
+    color: var(--color-text-muted);
+    margin: var(--spacing-2) 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* stats grid */
+.stats-grid {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-6);
+}
+
+/* Activity Chart */
+.activity-chart {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-top: var(--spacing-6);
+    min-width: 0;
+}
+
+.activity-chart h3 {
+    margin: 0;
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text);
+}
+
+.activity-chart p {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: var(--spacing-2) 0 var(--spacing-4);
+}
+
+
+
+/* Recent tasks table */
+
+
+.recent-tasks {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    margin-top: var(--spacing-6);
+}
+
+.recent-tasks-heading {
+    color: var(--color-text);
+    font-weight: var(--font-weight-heading);
+    margin: 0;
+}
+
+.recent-tasks-description {
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin: var(--spacing-2) 0;
+}
+
+/* Table */
+.recent-tasks-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.recent-tasks-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+
+.recent-tasks-table thead {
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.recent-tasks-table thead tr th {
+    text-align: start;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-3);
+    color: var(--color-text);
+}
+
+.recent-tasks-table tbody {
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+.recent-tasks-table tbody tr {
+    transition: background-color 150ms ease;
+}
+
+.recent-tasks-table tbody tr:hover {
+    background-color: var(--color-background);
+}
+
+.recent-tasks-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.recent-tasks-table tbody tr td {
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+    color: var(--color-text);
+    padding: var(--spacing-3);
+}
+
+.recent-tasks-table tbody tr td:first-child {
+    min-width: 220px;
+}
+
+@media (max-width: 1023px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 767px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

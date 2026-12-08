@@ -1,0 +1,125 @@
+.dashboard-header {
+    background-color: var(--color-surface);
+    height: 64px;
+    padding: 0 var(--spacing-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-heading h1 {
+    margin: 0;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text);
+}
+
+/* Right side */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.header-actions .header-search {
+    height: 42px;
+    width: 380px;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--spacing-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.header-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: var(--spacing-2);
+}
+
+.header-search:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+/* Bell icon */
+button[aria-label="Notifications"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button[aria-label="Notifications"]:hover {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+button[aria-label="Notifications"]:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Profile */
+.header-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.header-profile>span:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-heading);
+}
+
+.header-profile>span:last-child {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .header-actions .header-search {
+        width: 240px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+    .header-actions .header-search {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .dashboard-header {
+        padding: 0 var(--spacing-3);
+    }
+
+    .header-actions {
+        gap: var(--spacing-1);
+    }
+}
