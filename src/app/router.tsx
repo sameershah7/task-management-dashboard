@@ -1,5 +1,6 @@
 import {
     createBrowserRouter,
+    Navigate
 } from "react-router"
 
 import DashboardLayout from "../components/layout/DashboardLayout"
@@ -9,6 +10,10 @@ import ProjectsPage from "../features/projects/pages/ProjectsPage"
 import TasksPage from "../features/tasks/pages/TasksPage"
 
 const router = createBrowserRouter([
+    {
+        path: "/",
+        element: <Navigate to={'/dashboard'} replace />
+    },
     {
         path: "/dashboard",
         element: <DashboardLayout />,

@@ -1,0 +1,362 @@
+.projects-page {
+    padding: var(--spacing-2);
+    min-width: 0;
+}
+
+/* Page Heading */
+.projects-heading h1 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-heading);
+}
+
+.projects-heading p {
+    margin: var(--spacing-1) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Page Actions */
+.projects-actions {
+    padding: var(--spacing-3);
+    border: 1px solid var(--color-border);
+    margin: var(--spacing-3) 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.projects-actions .add-project-btn {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: 1px solid var(--color-primary);
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.projects-actions .add-project-btn:hover {
+    background: var(--color-text);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.projects-actions .add-project-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Projects Table */
+.projects-list {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    overflow-x: auto;
+}
+
+.projects-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.projects-table thead {
+    background: var(--color-background);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-heading);
+    white-space: nowrap;
+}
+
+.projects-table thead tr th {
+    text-align: start;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-3);
+    color: var(--color-text-muted);
+}
+
+.projects-table tbody {
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+.projects-table tbody tr {
+    transition: background-color 180ms ease;
+}
+
+.projects-table tbody tr td {
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-3);
+    color: var(--color-text);
+    text-align: start;
+    line-height: 1.5;
+    transition: background-color 180ms ease;
+}
+
+.projects-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Visible row hover */
+
+.projects-table tbody tr:hover td {
+    background-color: var(--color-neutral-bg);
+}
+
+.projects-table th:last-child,
+.projects-table td:last-child {
+    white-space: nowrap;
+}
+
+/* Project Action Buttons */
+.project-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.project-actions button {
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.project-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
+}
+
+.project-actions button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.project-actions .edit-action {
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral-text);
+}
+
+.project-actions .edit-action:hover {
+    background: var(--color-border);
+}
+
+.project-actions .delete-action {
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+}
+
+.project-actions .delete-action:hover {
+    background: var(--color-danger-text);
+    color: var(--color-white);
+}
+
+/* Project Form */
+.project-form {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--spacing-4);
+    box-sizing: border-box;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.project-form h2 {
+    margin: 0 0 var(--spacing-4);
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-heading);
+}
+
+.project-form form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.project-form label {
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.project-form input,
+.project-form textarea,
+.project-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.875rem;
+    transition: border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.project-form input:hover,
+.project-form textarea:hover,
+.project-form select:hover {
+    border-color: var(--color-text-muted);
+}
+
+.project-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.project-form input:focus,
+.project-form textarea:focus,
+.project-form select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.project-form input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Form Buttons */
+
+.project-form form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.project-form form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.project-form form button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.project-form form button[type="submit"] {
+    margin-top: var(--spacing-2);
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.project-form form button[type="submit"]:hover {
+    background: var(--color-text);
+}
+
+.project-form form button[type="button"] {
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral-text);
+}
+
+.project-form form button[type="button"]:hover {
+    background: var(--color-border);
+}
+
+/* Keyboard Accessibility */
+.projects-page button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Responsive Layout */
+@media (max-width: 640px) {
+    .projects-page {
+        padding: var(--spacing-1);
+    }
+
+    .projects-actions {
+        padding: var(--spacing-2);
+    }
+
+    .project-form {
+        padding: var(--spacing-3);
+    }
+
+    .project-actions {
+        gap: var(--spacing-1);
+    }
+
+    .project-actions button {
+        padding: 6px 9px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    .projects-page *,
+    .projects-page *::before,
+    .projects-page *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Projects Empty State */
+.projects-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    min-height: 240px;
+    padding: var(--spacing-4);
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.projects-empty-state h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text);
+}
+
+.projects-empty-state p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* Form Validation Error */
+.project-form .error-message {
+    margin: 0 0 var(--spacing-3);
+    padding: var(--spacing-3);
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+    border: 1px solid var(--color-danger-text);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
