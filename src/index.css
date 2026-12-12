@@ -3,7 +3,6 @@
     /* Colors */
     --color-primary: #1E3A5F;
     --color-primary-hover: #31547C;
-    --color-primary-light: #DCE7F5;
     --color-background: #F8FAFC;
     --color-surface: #FFFFFF;
 
@@ -58,7 +57,9 @@
 }
 
 /* 2. Global reset */
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 

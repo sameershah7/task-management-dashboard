@@ -1,19 +1,12 @@
 import { useState } from 'react';
 import { useOutletContext } from 'react-router';
-import type { Dispatch, SetStateAction } from 'react';
 
-import type { Project, ProjectStatus } from '../../../types';
+import type { Project, ProjectStatus, DashboardContextType } from '../../../types';
 
 import Badge, { type BadgeVariant } from '../../../components/ui/Badge';
 import ProjectForm from '../components/ProjectForm';
 
-import '../project.css'
-
-
-interface DashboardContextType {
-    projectsData: Project[],
-    setProjectsData: Dispatch<SetStateAction<Project[]>>
-}
+import './project.css'
 
 const statusVariants: Record<ProjectStatus, BadgeVariant> = {
     planning: 'neutral',
@@ -32,7 +25,7 @@ const statusLabels: Record<ProjectStatus, string> = {
 };
 
 function ProjectsPage() {
-    const { projectsData, setProjectsData } = useOutletContext<DashboardContextType>()
+    const { projectsData, setProjectsData, tasksData } = useOutletContext<DashboardContextType>();
 
     const [updateProjectData, setUpdateProjectData] = useState<Project | null>(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
@@ -48,6 +41,17 @@ function ProjectsPage() {
     };
 
     const handleDeleteProject = (projectId: string) => {
+        const hasTasks = tasksData.some(task =>
+            task.projectId === projectId
+        )
+
+        if (hasTasks) {
+            window.alert(
+                "Cannot delete this project because it contains tasks. Delete or reassign its tasks first."
+            );
+            return
+        }
+
         const confirmed = window.confirm(
             'Are you sure you want to delete this project?'
         );

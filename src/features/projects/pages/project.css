@@ -1,4 +1,4 @@
-.projects-page {
+.tasks-page {
     padding: var(--spacing-2);
     min-width: 0;
 }
@@ -76,6 +76,12 @@
     white-space: nowrap;
 }
 
+.projects-table td:nth-child(2) {
+    min-width: 180px;
+    max-width: 320px;
+    overflow-wrap: anywhere;
+}
+
 .projects-table thead tr th {
     text-align: start;
     border-bottom: 1px solid var(--color-border);
@@ -86,10 +92,6 @@
 .projects-table tbody {
     font-size: 0.875rem;
     vertical-align: middle;
-}
-
-.projects-table tbody tr {
-    transition: background-color 180ms ease;
 }
 
 .projects-table tbody tr td {
@@ -170,7 +172,6 @@
     max-width: 640px;
     margin: 0 auto;
     padding: var(--spacing-4);
-    box-sizing: border-box;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -199,7 +200,6 @@
 .project-form textarea,
 .project-form select {
     width: 100%;
-    box-sizing: border-box;
     padding: 10px 12px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -229,7 +229,7 @@
 .project-form select:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
 .project-form input::placeholder {
@@ -237,7 +237,6 @@
 }
 
 /* Form Buttons */
-
 .project-form form button {
     padding: 10px 16px;
     border: none;

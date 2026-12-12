@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from "react";
+
 export type UserRole = 'admin' | 'manager' | 'employee';
 
 export type ProjectStatus =
@@ -41,4 +43,15 @@ export interface Task {
     dueDate: string;
     projectId: string;
     assigneeId: string;
+}
+
+export interface DashboardContextType {
+    projectsData: Project[];
+    setProjectsData: Dispatch<SetStateAction<Project[]>>;
+
+    tasksData: Task[];
+    setTasksData: Dispatch<SetStateAction<Task[]>>;
+
+    usersData: User[];
+    setUsersData: Dispatch<SetStateAction<User[]>>;
 }

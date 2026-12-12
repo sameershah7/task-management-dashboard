@@ -1,0 +1,176 @@
+.task-form-container {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border: 1px solid var(--color-border);
+}
+
+
+.task-form-container .task-form-heading {
+    margin: 0 0 var(--spacing-4);
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-heading);
+    text-align: center;
+    padding-top: var(--spacing-4);
+}
+
+/* Task form  start here */
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.task-form label {
+    display: block;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.task-form input:hover,
+.task-form textarea:hover,
+.task-form select:hover {
+    border-color: var(--color-text-muted);
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.task-form input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Form group */
+.task-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-width: 0;
+}
+
+.task-form .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3);
+}
+
+.task-form .form-error {
+    font-weight: 600;
+    padding: var(--spacing-1) 0;
+    text-align: center;
+    margin: 0;
+    color: var(--color-danger);
+}
+
+.task-form select:disabled {
+    background-color: var(--color-neutral-bg);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+/* Form Buttons */
+.task-form .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-3);
+}
+
+.task-form button {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.task-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.task-form button[type="submit"] {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.task-form button[type="submit"]:hover {
+    background-color: var(--color-text);
+}
+
+.task-form button[type="button"] {
+    background-color: var(--color-border);
+}
+
+.task-form button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Responsive spacing */
+@media (max-width: 640px) {
+    .task-form-container {
+        padding: var(--spacing-1);
+    }
+
+    .task-form .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form .form-actions {
+        flex-direction: column;
+    }
+
+    .task-form button {
+        width: 100%;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .task-form input,
+    .task-form textarea,
+    .task-form select {
+        transition: none;
+    }
+
+    .task-form button {
+        transition: none;
+    }
+
+    .task-form button:hover {
+        transform: none;
+    }
+}

@@ -1,12 +1,13 @@
 import {
     useState,
     type ChangeEvent,
-    type FormEvent,
+    type SubmitEvent,
     type Dispatch,
-    type SetStateAction
+    type SetStateAction,
 } from 'react';
 
-import type { Project, ProjectStatus } from '../../../types';
+import type { Project, ProjectStatus, DashboardContextType } from '../../../types';
+import { useOutletContext } from 'react-router';
 
 interface ProjectFormProps {
     updateProjectData: Project | null;
@@ -30,14 +31,9 @@ const initialState: ProjectFormData = {
     assignedUserIds: ''
 };
 
-function ProjectForm({
-    setProjectsData,
-    onClose,
-    updateProjectData
-}: ProjectFormProps) {
+function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFormProps) {
     const [formData, setFormData] = useState<ProjectFormData>(() => {
         if (!updateProjectData) return initialState;
-
         return {
             name: updateProjectData.name,
             description: updateProjectData.description,
@@ -46,6 +42,8 @@ function ProjectForm({
             assignedUserIds: updateProjectData.assignedUserIds.join(', ')
         };
     });
+
+    const { tasksData } = useOutletContext<DashboardContextType>();
 
     const [error, setError] = useState('');
 
@@ -62,7 +60,7 @@ function ProjectForm({
         setError('');
     };
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         const projectPayload = {
@@ -90,7 +88,30 @@ function ProjectForm({
             return;
         }
 
+        // Update project Data 
         if (updateProjectData) {
+            const projectTasks = tasksData.filter(task =>
+                task.projectId === updateProjectData.id
+            );
+
+            const hasInvalidAssignee = projectTasks.some(task =>
+                !projectPayload.assignedUserIds.includes(task.assigneeId)
+            );
+
+            if (hasInvalidAssignee) {
+                setError("Cannot remove a user who has assigned tasks in this project.");
+                return;
+            }
+
+            const hasInvalidDueDate = projectTasks.some(task =>
+                task.dueDate > projectPayload.dueDate
+            )
+
+            if (hasInvalidDueDate) {
+                setError("Project deadline cannot be earlier than an existing task deadline.");
+                return;
+            }
+
             const updatedProject: Project = {
                 id: updateProjectData.id,
                 ...projectPayload
