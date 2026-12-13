@@ -1,0 +1,210 @@
+.user-page {
+    padding: var(--spacing-2);
+    min-width: 0;
+}
+
+/* User heading  */
+.user-heading h1 {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text);
+    margin: 0;
+}
+
+.user-heading p {
+    font-size: 0.875rem;
+    margin-top: var(--spacing-1);
+    padding: 0;
+    color: var(--color-text-muted);
+}
+
+/* Action btn */
+.user-actions {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    margin: var(--spacing-2) 0;
+    padding: var(--spacing-3);
+}
+
+.user-actions button {
+    padding: 9px 12px;
+    background-color: var(--color-primary);
+    font-weight: 600;
+    color: var(--color-white);
+    border: none;
+    font-size: 0.875rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 150ms ease,
+        transform 140ms ease,
+        box-shadow 140ms ease;
+}
+
+.user-actions button:hover {
+    background-color: var(--color-text);
+    transform: translateY(-2px);
+}
+
+.user-actions button:focus-visible,
+.user-table-actions button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Empty state  */
+.user-table .user-empty-state {
+    padding: var(--spacing-6);
+    text-align: center;
+}
+
+.user-table .user-empty-state h2 {
+    font-size: 1.35rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-2);
+
+}
+
+.user-table .user-empty-state p {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+
+}
+
+/* Table  */
+.user-table .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.user-table table {
+    min-width: 650px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table table thead {
+    background-color: var(--color-background);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.user-table table thead tr th {
+    padding: var(--spacing-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+}
+
+.user-table table thead tr th:last-child {
+    text-align: end;
+}
+
+.user-table table tbody {
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+
+.user-table tbody tr:hover {
+    background-color: var(--color-neutral-bg);
+}
+
+.user-table table tbody tr td {
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-3);
+}
+
+.user-table table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table table tbody tr td:nth-child(1) span {
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-primary-light);
+    justify-content: center;
+    height: 48px;
+    width: 48px;
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text-muted);
+}
+
+.user-table td img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.user-table table tbody tr td:nth-child(5) {
+    text-align: end;
+}
+
+/* table buttons */
+.user-table-actions {
+    display: flex;
+    justify-content: end;
+    gap: var(--spacing-2);
+    margin-right: var(--spacing-1);
+    font-size: 0.812rem;
+}
+
+.user-table-actions button {
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    padding: 7px 12px;
+    transition: background-color 150ms ease,
+        transform 140ms ease,
+        box-shadow 140ms ease;
+}
+
+.user-table-actions .delete {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger-text);
+}
+
+.user-table-actions .edit {
+    background-color: var(--color-neutral-bg);
+    color: var(--color-neutral-text);
+}
+
+.user-table-actions .delete:hover {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+.user-table-actions .edit:hover {
+    background-color: var(--color-background);
+}
+
+.user-table-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Motion reduct */
+@media (prefers-reduced-motion: reduce) {
+
+    .user-actions button,
+    .user-table-actions button {
+        transition: none;
+    }
+
+    .user-actions button:hover,
+    .user-table-actions button:hover {
+        transform: none;
+    }
+}
