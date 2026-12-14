@@ -24,9 +24,11 @@
     padding: var(--spacing-3);
     border-radius: var(--radius-md);
     display: flex;
-    align-items: center;
-    justify-content: end;
+    gap: var(--spacing-2);
     background: var(--color-surface);
+    align-items: flex-end;
+    justify-content: flex-end;
+    flex-wrap: wrap;
 }
 
 .tasks-page-actions-btn {
@@ -36,7 +38,10 @@
     font-weight: 600;
     color: var(--color-white);
     font-size: 0.875rem;
+    white-space: nowrap;
     cursor: pointer;
+    min-height: 40px;
+    flex-shrink: 0;
     background-color: var(--color-primary);
     transition: background-color 180ms ease,
         box-shadow 180ms ease,
@@ -49,6 +54,49 @@
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* actions filtes */
+.tasks-page-actions-group label {
+    display: block;
+    font-size: 0.875rem;
+}
+
+.tasks-page-actions-group select {
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    width: 150px;
+    transition: transform 150ms ease;
+}
+
+.tasks-page-actions-group select:hover {
+    transform: translateY(-2px);
+    border: 1px solid var(--color-primary);
+}
+
+
+@media (max-width: 640px) {
+    .tasks-page-actions {
+        padding: var(--spacing-2);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tasks-page-actions-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tasks-page-actions-group select {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .tasks-page-actions-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+}
 
 /* Project Table */
 .tasks-page-table {

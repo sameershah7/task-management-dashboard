@@ -1,4 +1,4 @@
-.tasks-page {
+.projects-page {
     padding: var(--spacing-2);
     min-width: 0;
 }
@@ -25,6 +25,9 @@
     margin: var(--spacing-3) 0;
     display: flex;
     justify-content: flex-end;
+    gap: var(--spacing-2);
+    align-items: flex-end;
+    flex-wrap: wrap;
     align-items: center;
     border-radius: var(--radius-md);
     background: var(--color-surface);
@@ -38,6 +41,8 @@
     border-radius: var(--radius-md);
     font-size: 0.875rem;
     font-weight: 600;
+    margin-top: auto;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 180ms ease,
         box-shadow 180ms ease,
@@ -54,6 +59,73 @@
     transform: translateY(0);
     box-shadow: none;
 }
+
+
+/* styling actions filter menu */
+.projects-actions-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.projects-actions-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.projects-actions-group select {
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    width: 150px;
+    transition: transform 150ms ease;
+}
+
+.projects-actions-group select:hover {
+    border: 1px solid var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.projects-actions-group select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* action filter */
+.projects-actions-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.projects-actions-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.projects-actions-group select {
+    padding: 9px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    width: 150px;
+    transition: transform 150ms ease;
+}
+
+.projects-actions-group select:hover {
+    border: 1px solid var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.projects-actions-group select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+
 
 /* Projects Table */
 .projects-list {
@@ -316,6 +388,10 @@
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+
+    .projects-actions-group select:hover {
+        transform: none;
+    }
 }
 
 /* Projects Empty State */
@@ -333,7 +409,7 @@
     text-align: center;
 }
 
-.projects-empty-state h2 {
+.projects-empty-state .projects-empty-state-message {
     margin: 0;
     font-size: 1.125rem;
     font-weight: var(--font-weight-heading);

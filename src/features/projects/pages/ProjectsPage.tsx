@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { useOutletContext } from 'react-router';
 
 import type { Project, ProjectStatus, DashboardContextType } from '../../../types';
@@ -24,11 +24,68 @@ const statusLabels: Record<ProjectStatus, string> = {
     cancelled: 'Cancelled'
 };
 
-function ProjectsPage() {
-    const { projectsData, setProjectsData, tasksData } = useOutletContext<DashboardContextType>();
+type ProjectSort =
+    | "default"
+    | "name-asc"
+    | "name-desc"
+    | "date-asc"
+    | "date-desc"
 
+
+function ProjectsPage() {
+    const {
+        projectsData,
+        setProjectsData,
+        tasksData,
+        searchQuery
+    } = useOutletContext<DashboardContextType>();
     const [updateProjectData, setUpdateProjectData] = useState<Project | null>(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
+    const [selectedStatus, setSelectedStatus] = useState<ProjectStatus | "all">("all")
+    const [sortBy, setSortBy] = useState<ProjectSort>("default")
+
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const filteredProjects = projectsData.filter(project => {
+        const matchesSearch = project.name.toLowerCase().includes(normalizedQuery) ||
+            project.description.toLowerCase().includes(normalizedQuery);
+
+        const matchesStatus = selectedStatus === "all" || project.status === selectedStatus
+
+        return matchesSearch && matchesStatus;
+    });
+
+    const getSortedProjects = () => {
+        switch (sortBy) {
+            case "name-asc":
+                return filteredProjects.toSorted(
+                    (a, b) => a.name.localeCompare(b.name)
+                )
+            case "name-desc":
+                return filteredProjects.toSorted(
+                    (a, b) => b.name.localeCompare(a.name)
+                )
+            case "date-asc":
+                return filteredProjects.toSorted(
+                    (a, b) => a.dueDate.localeCompare(b.dueDate)
+                )
+            case "date-desc":
+                return filteredProjects.toSorted(
+                    (a, b) => b.dueDate.localeCompare(a.dueDate)
+                )
+            default:
+                return filteredProjects
+        }
+    }
+
+    const sortedProjects = getSortedProjects();
+
+    const changeSelectStatus = (e: ChangeEvent<HTMLSelectElement>) => {
+        setSelectedStatus(e.target.value as ProjectStatus | "all")
+    }
+
+    const changeSortBy = (e: ChangeEvent<HTMLSelectElement>) => {
+        setSortBy(e.target.value as ProjectSort)
+    }
 
     const onClose = () => {
         setIsFormOpen(false);
@@ -79,6 +136,40 @@ function ProjectsPage() {
                     </div>
 
                     <div className="projects-actions">
+
+                        <div className="projects-actions-group">
+                            <label htmlFor='selected-status'>Status</label>
+                            <select
+                                id="selected-status"
+                                name="selectedStatus"
+                                value={selectedStatus}
+                                onChange={changeSelectStatus}
+                            >
+                                <option value="all">All</option>
+                                <option value="planning">Planning</option>
+                                <option value="active">Active</option>
+                                <option value="completed">Completed</option>
+                                <option value="on-hold">On Hold</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div className="projects-actions-group">
+                            <label htmlFor='sort-by'>Sort</label>
+                            <select
+                                id="sort-by"
+                                name="sortBy"
+                                value={sortBy}
+                                onChange={changeSortBy}
+                            >
+                                <option value="default">Default order</option>
+                                <option value="name-asc">Name (A-Z)</option>
+                                <option value="name-desc">Name (Z-A)</option>
+                                <option value="date-asc">Earliest due date</option>
+                                <option value="date-desc">Latest due date</option>
+                            </select>
+                        </div>
+
                         <button
                             className='add-project-btn'
                             type="button"
@@ -99,41 +190,48 @@ function ProjectsPage() {
                             </div>
                         ) : (
                             <div className="projects-list">
-                                <table className="projects-table">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Project</th>
-                                            <th scope="col">Description</th>
-                                            <th scope="col">Status</th>
-                                            <th scope="col">Due Date</th>
-                                            <th scope="col">Team Members</th>
-                                            <th scope="col">Actions</th>
-                                        </tr>
-                                    </thead>
+                                {sortedProjects.length === 0 ?
+                                    <div className="projects-empty-state">
+                                        <h2>No matching projects found</h2>
+                                        <p>Try a different search term.</p>
+                                    </div>
+                                    : (
+                                        <table className="projects-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Project</th>
+                                                    <th scope="col">Description</th>
+                                                    <th scope="col">Status</th>
+                                                    <th scope="col">Due Date</th>
+                                                    <th scope="col">Team Members</th>
+                                                    <th scope="col">Actions</th>
+                                                </tr>
+                                            </thead>
 
-                                    <tbody>
-                                        {projectsData.map(project => (
-                                            <tr key={project.id}>
-                                                <td>{project.name}</td>
-                                                <td>{project.description}</td>
-                                                <td>
-                                                    <Badge
-                                                        label={statusLabels[project.status]}
-                                                        variant={statusVariants[project.status]}
-                                                    />
-                                                </td>
-                                                <td>{project.dueDate}</td>
-                                                <td>{project.assignedUserIds.length}</td>
-                                                <td >
-                                                    <div className='project-actions'>
-                                                        <button className="edit-action" type="button" onClick={() => handleUpdateData(project)}>Edit</button>
-                                                        <button className="delete-action" type="button" onClick={() => handleDeleteProject(project.id)}>Delete</button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
+                                            <tbody>
+                                                {sortedProjects.map(project => (
+                                                    <tr key={project.id}>
+                                                        <td>{project.name}</td>
+                                                        <td>{project.description}</td>
+                                                        <td>
+                                                            <Badge
+                                                                label={statusLabels[project.status]}
+                                                                variant={statusVariants[project.status]}
+                                                            />
+                                                        </td>
+                                                        <td>{project.dueDate}</td>
+                                                        <td>{project.assignedUserIds.length}</td>
+                                                        <td >
+                                                            <div className='project-actions'>
+                                                                <button className="edit-action" type="button" onClick={() => handleUpdateData(project)}>Edit</button>
+                                                                <button className="delete-action" type="button" onClick={() => handleDeleteProject(project.id)}>Delete</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    )}
                             </div>
                         )}
                 </>

@@ -16,13 +16,17 @@ function DashboardLayout() {
     const [projectsData, setProjectsData] = useState<Project[]>(projects);
     const [tasksData, setTasksData] = useState<Task[]>(tasks);
     const [usersData, setUsersData] = useState<User[]>(users);
+    const [searchQuery, setSearchQuery] = useState('');
 
     return (
         <div className="dashboard-layout">
             <Sidebar />
 
             <main className="dashboard-main">
-                <Header />
+                <Header
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                />
 
                 <div className="dashboard-content">
                     <Outlet context={{
@@ -33,7 +37,9 @@ function DashboardLayout() {
                         setTasksData,
 
                         usersData,
-                        setUsersData
+                        setUsersData,
+
+                        searchQuery,
                     }} />
                 </div>
             </main>

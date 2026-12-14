@@ -54,4 +54,6 @@ export interface DashboardContextType {
 
     usersData: User[];
     setUsersData: Dispatch<SetStateAction<User[]>>;
+
+    searchQuery: string;
 }
