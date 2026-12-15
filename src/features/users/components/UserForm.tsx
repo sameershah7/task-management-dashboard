@@ -22,6 +22,12 @@ const initialState: UserFormData = {
     avatarUrl: ""
 }
 
+const validUserRoles: UserRole[] = [
+    "admin",
+    "employee",
+    "manager"
+];
+
 function UserForm({ onClose, updateUserData }: UserFormProps) {
 
     const [formData, setFormData] = useState<UserFormData>(() => {
@@ -47,11 +53,13 @@ function UserForm({ onClose, updateUserData }: UserFormProps) {
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+
+
         const payload: UserFormData = {
             name: formData.name.trim(),
-            email: formData.email.trim().toUpperCase(),
+            email: formData.email.trim().toLowerCase(),
             role: formData.role,
-            avatarUrl: formData.avatarUrl
+            avatarUrl: formData.avatarUrl.trim()
         }
 
         if (!payload.name) {
@@ -60,18 +68,54 @@ function UserForm({ onClose, updateUserData }: UserFormProps) {
         }
 
         if (!payload.email) {
-            setError("Email are required")
+            setError("Email is required")
+            return
+        }
+
+        //Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const hasInvalidEmail = !emailPattern.test(payload.email)
+        if (hasInvalidEmail) {
+            setError("Please enter a valid email")
             return
         }
 
         const isEmailExist = usersData.some(user =>
             user.id !== updateUserData?.id
-            && user.email.toLowerCase() === payload.email.toLowerCase()
+            && user.email.toLowerCase() === payload.email
         )
 
         if (isEmailExist) {
             setError("Email is already taken")
             return
+        }
+
+
+        // Checking avatar url
+        if (payload.avatarUrl) {
+            try {
+                const url = new URL(payload.avatarUrl);
+                const hasInvalidProtocol = url.protocol !== "http:" && url.protocol !== "https:"
+
+                if (hasInvalidProtocol) {
+                    setError("Only HTTP and HTTPS URLs are supported.");
+                    return;
+                }
+
+            } catch {
+                setError("Please enter a valid avatar URL.");
+                return;
+            }
+        }
+
+        // Role validation
+        const hasInvalidRole = !validUserRoles.includes(
+            payload.role
+        )
+
+        if (hasInvalidRole) {
+            setError("Please select a valid role.");
+            return;
         }
 
         // Update user

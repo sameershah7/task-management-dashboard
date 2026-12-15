@@ -6,7 +6,7 @@ import type {
     DashboardContextType,
     Task
 } from "../../../types/index"
-import "./ task-form.css"
+import "./task-form.css"
 
 interface TaskFormProps {
     onClose: () => void,
@@ -31,6 +31,20 @@ const initialState: TaskFormData = {
     projectId: '',
     assigneeId: '',
 }
+
+
+const validStatuses: TaskStatus[] = [
+    "todo",
+    "in-progress",
+    "in-review",
+    "completed"
+]
+const validPriorities: TaskPriority[] = [
+    "low",
+    "medium",
+    "high",
+    "urgent"
+]
 
 function TaskForm({ onClose, updateTaskData }: TaskFormProps) {
     const [form, setForm] = useState<TaskFormData>(() => {
@@ -70,47 +84,73 @@ function TaskForm({ onClose, updateTaskData }: TaskFormProps) {
 
     const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const { title, description, status, priority, dueDate, projectId, assigneeId } = form;
 
-        if (!title.trim()) {
+        const payload = {
+            title: form.title.trim(),
+            description: form.description.trim(),
+            status: form.status,
+            priority: form.priority,
+            dueDate: form.dueDate,
+            projectId: form.projectId,
+            assigneeId: form.assigneeId
+        }
+
+        if (!payload.title) {
             return setError("Task title is required.");
         }
 
-        if (!description.trim()) {
+        if (!payload.description) {
             return setError("Task description is required.");
         }
 
-        if (!dueDate) {
+        if (!payload.dueDate) {
             return setError("Please select a due date.");
+        }
+
+        const hasInvalidDueDate = Number.isNaN(
+            Date.parse(payload.dueDate)
+        )
+
+        if (hasInvalidDueDate) {
+            return setError("Please enter a valid task deadline")
         }
 
         if (!selectedProject) {
             return setError("Please select a valid project.");
         }
-        if (assigneeId.length === 0) {
-            return setError("This project don't have active users ")
+
+        if (availableUsers.length === 0) {
+            return setError("This project has no assigned users.")
         }
-        if (!assigneeId) {
+
+        if (!payload.assigneeId) {
             return setError("Please select an assignee.");
         }
 
-        if (dueDate > selectedProject.dueDate) {
+        if (payload.dueDate > selectedProject.dueDate) {
             return setError("Task deadline cannot exceed the project deadline.");
         }
 
-
-        if (!availableUsers.some(user => user.id === assigneeId)) {
+        if (!availableUsers.some(user => user.id === payload.assigneeId)) {
             return setError("Please select a valid project assignee.");
         }
 
-        const payload = {
-            title: title.trim(),
-            description: description.trim(),
-            status,
-            priority,
-            dueDate,
-            projectId,
-            assigneeId
+        // valid task status
+        const hasInvalidStatus = !validStatuses.includes(
+            payload.status
+        )
+        if (hasInvalidStatus) {
+            setError("Please select a valid task status")
+            return;
+        }
+
+        // Valid task priority
+        const hasInvalidPriority = !validPriorities.includes(
+            payload.priority
+        )
+        if (hasInvalidPriority) {
+            setError("Please select a valid task priority.")
+            return
         }
 
         if (updateTaskData) {

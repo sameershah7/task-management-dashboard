@@ -31,6 +31,14 @@ const initialState: ProjectFormData = {
     assignedUserIds: ''
 };
 
+const validStatuses: ProjectStatus[] = [
+    'planning',
+    'active',
+    'completed',
+    'on-hold',
+    'cancelled'
+];
+
 function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFormProps) {
     const [formData, setFormData] = useState<ProjectFormData>(() => {
         if (!updateProjectData) return initialState;
@@ -43,7 +51,7 @@ function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFor
         };
     });
 
-    const { tasksData } = useOutletContext<DashboardContextType>();
+    const { tasksData, usersData } = useOutletContext<DashboardContextType>();
 
     const [error, setError] = useState('');
 
@@ -88,6 +96,36 @@ function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFor
             return;
         }
 
+        // Date verification
+        const hasInvalidDueDate = Number.isNaN(
+            Date.parse(projectPayload.dueDate)
+        )
+
+        if (hasInvalidDueDate) {
+            setError('Please enter a valid project deadline.');
+            return
+        }
+
+        // Validate assigned users.
+        const hasInvalidUser = projectPayload.assignedUserIds.some(id =>
+            !usersData.some(user => user.id === id)
+        );
+
+        if (hasInvalidUser) {
+            setError('One or more assigned users do not exist.');
+            return;
+        }
+
+        // Status
+        const hasInvalidStatus = !validStatuses.includes(
+            projectPayload.status
+        );
+
+        if (hasInvalidStatus) {
+            setError('Please select a valid project status.');
+            return
+        }
+
         // Update project Data 
         if (updateProjectData) {
             const projectTasks = tasksData.filter(task =>
@@ -103,11 +141,11 @@ function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFor
                 return;
             }
 
-            const hasInvalidDueDate = projectTasks.some(task =>
+            const hasTaskDeadlineConflict = projectTasks.some(task =>
                 task.dueDate > projectPayload.dueDate
             )
 
-            if (hasInvalidDueDate) {
+            if (hasTaskDeadlineConflict) {
                 setError("Project deadline cannot be earlier than an existing task deadline.");
                 return;
             }
