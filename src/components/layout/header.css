@@ -8,6 +8,15 @@
     border-bottom: 1px solid var(--color-border);
 }
 
+.header-heading-div {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-toggle {
+    display: none;
+}
+
 .header-heading h1 {
     margin: 0;
     font-size: var(--font-size-base);
@@ -31,6 +40,10 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.header-search label {
+    margin-top: 6px;
 }
 
 .header-search input {
@@ -109,8 +122,32 @@ button[aria-label="Notifications"]:focus-visible {
 
 /* Mobile */
 @media (max-width: 767px) {
+    .sidebar-toggle {
+        display: inline-flex;
+        background-color: transparent;
+        cursor: pointer;
+        color: var(--color-primary);
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        border: none;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: var(--radius-md);
+    }
+
+    .sidebar-toggle:hover {
+        background-color: var(--color-background);
+    }
+
+    .sidebar-toggle:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
     .header-actions .header-search {
         width: auto;
+        margin: 0 var(--spacing-3);
         flex: 1;
         min-width: 0;
     }
@@ -121,5 +158,14 @@ button[aria-label="Notifications"]:focus-visible {
 
     .header-actions {
         gap: var(--spacing-1);
+        min-width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    button[aria-label="Notifications"],
+    .header-actions .header-search {
+        transition: none;
     }
 }

@@ -1,5 +1,5 @@
-import { Outlet, } from "react-router"
-import { useState } from 'react';
+import { Outlet } from "react-router"
+import { useEffect, useRef, useState } from 'react';
 
 import type { Project, Task, User } from '../../types';
 
@@ -17,15 +17,77 @@ function DashboardLayout() {
     const [tasksData, setTasksData] = useState<Task[]>(tasks);
     const [usersData, setUsersData] = useState<User[]>(users);
     const [searchQuery, setSearchQuery] = useState('');
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+    const [isMobile, setIsMobile] = useState(
+        () => window.matchMedia("(max-width: 767px)").matches
+    );
+    const menuButtonRef = useRef<HTMLButtonElement>(null)
+    const wasSideBarOpen = useRef(false)
+
+    useEffect(() => {
+        if (!isSidebarOpen) return
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsSidebarOpen(false);
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown)
+        }
+    }, [isSidebarOpen])
+
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia("(max-width: 767px)");
+        const handleChange = () => {
+            setIsMobile(mediaQuery.matches)
+        }
+
+        mediaQuery.addEventListener("change", handleChange)
+        return () => {
+            mediaQuery.removeEventListener("change", handleChange)
+        }
+    }, [])
+
+
+    useEffect(() => {
+        if (wasSideBarOpen.current === true && !isSidebarOpen && isMobile) {
+            menuButtonRef.current?.focus()
+        }
+
+        wasSideBarOpen.current = isSidebarOpen
+
+    }, [isSidebarOpen, isMobile])
+
 
     return (
         <div className="dashboard-layout">
-            <Sidebar />
+            <Sidebar
+                isOpen={isSidebarOpen}
+                onClose={() => setIsSidebarOpen(false)}
+            />
 
-            <main className="dashboard-main">
+            {isSidebarOpen && (
+                <div
+                    className="sidebar-backdrop"
+                    onClick={() => setIsSidebarOpen(false)}
+                    aria-hidden="true"
+                />
+            )}
+
+            <main
+                className="dashboard-main"
+                inert={isSidebarOpen && isMobile}
+            >
                 <Header
                     searchQuery={searchQuery}
                     onSearchChange={setSearchQuery}
+                    isSidebarOpen={isSidebarOpen}
+                    onMenuToggle={() => setIsSidebarOpen(prev => !prev)}
+                    menuButtonRef={menuButtonRef}
                 />
 
                 <div className="dashboard-content">
@@ -43,7 +105,7 @@ function DashboardLayout() {
                     }} />
                 </div>
             </main>
-        </div>
+        </div >
     )
 }
 
