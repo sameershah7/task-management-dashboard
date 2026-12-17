@@ -2,6 +2,10 @@ import { Outlet } from "react-router"
 import { useEffect, useRef, useState } from 'react';
 
 import type { Project, Task, User } from '../../types';
+import {
+    loadDashboardData,
+    saveDashboardData,
+} from "../../utils/dashboardStorage";
 
 import Sidebar from "./Sidebar"
 import Header from "./Header"
@@ -12,10 +16,25 @@ import { projects } from '../../data/projects';
 import { tasks } from "../../data/tasks";
 import { users } from "../../data/users"
 
+
 function DashboardLayout() {
-    const [projectsData, setProjectsData] = useState<Project[]>(projects);
-    const [tasksData, setTasksData] = useState<Task[]>(tasks);
-    const [usersData, setUsersData] = useState<User[]>(users);
+    const [loadResult] = useState(() => loadDashboardData())
+
+    const canSaveData =
+        loadResult.status === "success" ||
+        loadResult.status === "missing";
+
+    const initialData = loadResult.status === "success"
+        ? loadResult.data : null
+    const [projectsData, setProjectsData] = useState<Project[]>(
+        initialData?.projects ?? projects
+    );
+    const [tasksData, setTasksData] = useState<Task[]>(
+        initialData?.tasks ?? tasks
+    );
+    const [usersData, setUsersData] = useState<User[]>(
+        initialData?.users ?? users
+    );
     const [searchQuery, setSearchQuery] = useState('');
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
     const [isMobile, setIsMobile] = useState(
@@ -23,6 +42,20 @@ function DashboardLayout() {
     );
     const menuButtonRef = useRef<HTMLButtonElement>(null)
     const wasSideBarOpen = useRef(false)
+
+    // For Saving Data
+    useEffect(() => {
+        if (!canSaveData) return
+        const saveData = {
+            projects: projectsData,
+            tasks: tasksData,
+            users: usersData
+        }
+        const isSaved = saveDashboardData(saveData)
+        if (!isSaved) {
+            console.warn("Dashboard changes could not be saved.");
+        }
+    }, [projectsData, tasksData, usersData, canSaveData])
 
     useEffect(() => {
         if (!isSidebarOpen) return
