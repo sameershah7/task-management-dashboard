@@ -163,7 +163,8 @@ function UsersPage() {
                                 ? (
                                     <div className="user-empty-state">
                                         <h2>No users found</h2>
-                                        <p>Add your first user to get started.</p>                                    </div>
+                                        <p>Add your first user to get started.</p>
+                                    </div>
                                 ) : (
                                     <div className="table-wrapper">
                                         {sortedUsers.length === 0

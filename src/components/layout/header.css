@@ -1,171 +1,309 @@
 .dashboard-header {
-    background-color: var(--color-surface);
-    height: 64px;
-    padding: 0 var(--spacing-6);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-width: 0;
+    min-height: 64px;
+    padding: 0 var(--spacing-6, 24px);
+    gap: 16px;
+    color: var(--header-text);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--color-border);
 }
 
-.header-heading-div {
-    display: flex;
-    align-items: center;
+.dashboard-header,
+.dashboard-header * {
+    box-sizing: border-box;
 }
 
-.sidebar-toggle {
+.dashboard-header .header-heading-div,
+.dashboard-header .header-actions,
+.dashboard-header .header-search,
+.dashboard-header .search-field {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 8px;
+}
+
+.dashboard-header .header-heading-div {
+    flex: 0 0 auto;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    font-weight: var(--font-weight-heading, 650);
+    color: var(--header-text);
+}
+
+.dashboard-header .header-button,
+.dashboard-header .profile-menu button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    color: var(--header-muted);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dashboard-header .sidebar-toggle,
+.dashboard-header .search-toggle {
     display: none;
 }
 
-.header-heading h1 {
-    margin: 0;
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-heading);
-    color: var(--color-text);
+@media (hover: hover) {
+
+    .dashboard-header .header-button:hover,
+    .dashboard-header .profile-menu button:enabled:hover {
+        background: var(--color-surface);
+        color: var(--color-primary-hover);
+    }
 }
 
-/* Right side */
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
+/* React already updates aria-expanded when a control opens. */
+.dashboard-header .header-button[aria-expanded="true"],
+.dashboard-header .search-toggle[data-filtered="true"] {
+    color: var(--color-accent);
+    background-color: var(--color-prim);
 }
 
-.header-actions .header-search {
-    height: 42px;
-    width: 380px;
-    display: flex;
-    align-items: center;
-    padding: 0 var(--spacing-3);
-    border: 1px solid var(--color-border);
+.dashboard-header button:focus-visible {
+    outline: 2px solid var(--color-foucs);
+    outline-offset: 2px;
+}
+
+.dashboard-header .header-search {
+    flex: 0 1 380px;
+    width: clamp(200px, 30vw, 380px);
+}
+
+.dashboard-header .search-field {
+    flex: 1;
+    min-height: 42px;
+    padding: 0 12px;
+    color: var(--header-muted);
+    background: var(--color-background);
+    border: 1px solid var(--color-input-border);
     border-radius: var(--radius-md);
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-.header-search label {
-    margin-top: 6px;
+.dashboard-header .search-field:focus-within {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 3px var(--color-primary-ligh);
 }
 
-.header-search input {
+.dashboard-header .search-query {
     flex: 1;
+    width: 100%;
     min-width: 0;
-    border: none;
-    outline: none;
-    background-color: transparent;
-    padding: var(--spacing-2);
-}
-
-.header-search:focus-within {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-primary-light);
-}
-
-/* Bell icon */
-button[aria-label="Notifications"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
     height: 40px;
     padding: 0;
-    background-color: transparent;
-    border: none;
-    color: var(--color-text-muted);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--header-text);
+    font: inherit;
+    font-size: 0.9375rem;
 }
 
-button[aria-label="Notifications"]:hover {
-    background-color: var(--color-background);
-    color: var(--color-primary);
+.dashboard-header .search-query::placeholder {
+    color: var(--header-muted);
+    opacity: 1;
 }
 
-button[aria-label="Notifications"]:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+/* Both menus use the same surface, border and shadow. */
+.dashboard-header .notifications,
+.dashboard-header .header-profile {
+    position: relative;
+    flex: none;
 }
 
-/* Profile */
-.header-profile {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-2);
+
+
+.dashboard-header .profile-toggle {
+    padding: 0 8px;
 }
 
-.header-profile>span:first-child {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+.dashboard-header .header-avatar {
+    display: grid;
+    place-items: center;
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
-    font-weight: var(--font-weight-heading);
+    background: var(--color-primary);
+    color: var(--color-accent);
+    font-weight: 650;
 }
 
-.header-profile>span:last-child {
+.dashboard-header .profile-toggle[aria-expanded="true"] .header-avatar {
+    color: var(--color-on-primary);
+}
+
+.dashboard-header .profile-name {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-text);
+    color: var(--header-text);
 }
 
+.dashboard-header .header-dropdown {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(190px, calc(100vw - 24px));
+    padding: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+    font-size: 0.875rem;
+}
+
+.dashboard-header .header-dropdown[hidden] {
+    display: none;
+}
+
+.dashboard-header .notification-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 9px;
+    left: 10px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent-text);
+}
+
+.dashboard-header .notifications-menu {
+    width: min(260px, calc(100vw - 88px));
+    padding: 16px;
+}
+
+.dashboard-header .notifications-menu p {
+    margin: 8px 0 0;
+    color: var(--header-muted);
+}
+
+.dashboard-header .profile-menu button {
+    justify-content: flex-start;
+    padding: 0 12px;
+    width: 100%;
+    color: var(--header-text);
+}
+
+.dashboard-header .profile-menu button:last-child:enabled {
+    color: var(--color-danger, #b91c1c);
+}
+
+.dashboard-header .profile-menu button:disabled {
+    color: var(--header-muted);
+    opacity: 0.72;
+    cursor: default;
+}
 
 /* Tablet */
 @media (max-width: 1023px) {
-    .header-actions .header-search {
-        width: 240px;
+    .dashboard-header {
+        padding-inline: 16px;
+    }
+
+    .dashboard-header .profile-name {
+        display: none;
+    }
+
+    .dashboard-header .profile-toggle {
+        padding: 0;
     }
 }
 
-
-/* Mobile */
+/* Mobile uses one row. Search replaces the title and actions while open. */
 @media (max-width: 767px) {
-    .sidebar-toggle {
-        display: inline-flex;
-        background-color: transparent;
-        cursor: pointer;
-        color: var(--color-primary);
-        width: 44px;
-        height: 44px;
-        align-items: center;
-        border: none;
-        justify-content: center;
-        flex-shrink: 0;
-        border-radius: var(--radius-md);
-    }
-
-    .sidebar-toggle:hover {
-        background-color: var(--color-background);
-    }
-
-    .sidebar-toggle:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
-    }
-
-    .header-actions .header-search {
-        width: auto;
-        margin: 0 var(--spacing-3);
-        flex: 1;
-        min-width: 0;
-    }
-
     .dashboard-header {
-        padding: 0 var(--spacing-3);
+        padding-inline: 12px;
+        gap: 8px;
     }
 
-    .header-actions {
-        gap: var(--spacing-1);
-        min-width: 0;
+    .dashboard-header .header-heading-div {
+        flex: 1 1 auto;
+        gap: 4px;
+    }
+
+    .dashboard-header h1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dashboard-header .header-actions {
+        flex: none;
+        gap: 4px;
+    }
+
+    .dashboard-header .sidebar-toggle,
+    .dashboard-header .search-toggle {
+        display: inline-flex;
+    }
+
+    .dashboard-header .header-search {
+        width: auto;
+        flex: none;
+    }
+
+    /* Keep focus while the resize listener switches to mobile search. */
+    .dashboard-header .search-field:not(:focus-within),
+    .dashboard-header[data-panel="search"] .header-heading-div,
+    .dashboard-header[data-panel="search"] .notifications,
+    .dashboard-header[data-panel="search"] .header-profile {
+        display: none;
+    }
+
+    .dashboard-header[data-panel="search"] .header-actions,
+    .dashboard-header[data-panel="search"] .header-search {
+        flex: 1;
+    }
+
+    .dashboard-header[data-panel="search"] .search-field {
+        display: flex;
+    }
+
+    .dashboard-header .search-query {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 359px) {
+    .dashboard-header {
+        padding-inline: 8px;
+        gap: 4px;
+    }
+
+    .dashboard-header .header-actions {
+        gap: 0;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    button[aria-label="Notifications"],
-    .header-actions .header-search {
+    .dashboard-header .header-button,
+    .dashboard-header .profile-menu button,
+    .dashboard-header .search-field {
         transition: none;
     }
 }

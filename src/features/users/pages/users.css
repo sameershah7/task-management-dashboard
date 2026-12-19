@@ -20,15 +20,15 @@
 
 /* Action btn */
 .user-actions {
-    border: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    border-radius: var(--radius-md);
-    display: flex;
-    gap: var(--spacing-2);
-    justify-content: end;
-    align-items: center;
-    margin: var(--spacing-2) 0;
     padding: var(--spacing-3);
+    border: 1px solid var(--color-border);
+    margin: var(--spacing-3) 0;
+    display: flex;
+    justify-content: end;
+    gap: var(--spacing-2);
+    align-items: end;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
 }
 
 .user-actions button {
@@ -39,6 +39,7 @@
     border: none;
     font-size: 0.875rem;
     margin-top: auto;
+    text-wrap: nowrap;
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: background-color 150ms ease,
@@ -61,7 +62,6 @@
 .user-actions-group {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-1);
 }
 
 .user-actions-group label {
@@ -75,7 +75,6 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     cursor: pointer;
-    width: 150px;
     transition: transform 150ms ease;
 }
 
@@ -229,8 +228,22 @@
     box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
 }
 
+@media (max-width: 520px) {
+    .user-actions {
+        flex-direction: column;
+    }
 
-/* Motion reduct */
+    .user-actions button {
+        width: 100%;
+    }
+
+    .user-actions-group,
+    .user-actions-group select {
+        width: 100%;
+    }
+}
+
+/* Motion reduct *text-wrap/
 @media (prefers-reduced-motion: reduce) {
 
     .user-actions button,

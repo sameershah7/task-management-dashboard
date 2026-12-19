@@ -24,11 +24,9 @@
     border: 1px solid var(--color-border);
     margin: var(--spacing-3) 0;
     display: flex;
-    justify-content: flex-end;
+    justify-content: end;
     gap: var(--spacing-2);
-    align-items: flex-end;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: end;
     border-radius: var(--radius-md);
     background: var(--color-surface);
 }
@@ -68,18 +66,11 @@
     gap: var(--spacing-1);
 }
 
-.projects-actions-group label {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
 .projects-actions-group select {
     padding: 9px 16px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     cursor: pointer;
-    width: 150px;
     transition: transform 150ms ease;
 }
 
@@ -94,38 +85,12 @@
 }
 
 /* action filter */
-.projects-actions-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-}
 
 .projects-actions-group label {
     display: block;
     font-size: 0.875rem;
     font-weight: 500;
 }
-
-.projects-actions-group select {
-    padding: 9px 16px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    width: 150px;
-    transition: transform 150ms ease;
-}
-
-.projects-actions-group select:hover {
-    border: 1px solid var(--color-primary);
-    transform: translateY(-2px);
-}
-
-.projects-actions-group select:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-
 
 /* Projects Table */
 .projects-list {
@@ -193,7 +158,6 @@
 /* Project Action Buttons */
 .project-actions {
     display: inline-flex;
-    align-items: center;
     gap: var(--spacing-2);
 }
 
@@ -211,7 +175,6 @@
 
 .project-actions button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.12);
 }
 
 .project-actions button:active {
@@ -268,7 +231,7 @@
     font-weight: 600;
 }
 
-.project-form input,
+.project-form input:not([type="checkbox"]),
 .project-form textarea,
 .project-form select {
     width: 100%;
@@ -284,7 +247,7 @@
         background-color 180ms ease;
 }
 
-.project-form input:hover,
+.project-form input:not([type="checkbox"]):hover,
 .project-form textarea:hover,
 .project-form select:hover {
     border-color: var(--color-text-muted);
@@ -296,7 +259,7 @@
     line-height: 1.5;
 }
 
-.project-form input:focus,
+.project-form input:not([type="checkbox"]):focus,
 .project-form textarea:focus,
 .project-form select:focus {
     outline: none;
@@ -308,8 +271,116 @@
     color: var(--color-text-muted);
 }
 
+.project-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.selected-users {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2);
+    min-height: 44px;
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.selected-users>span {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    padding: 4px 6px 4px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.user-chip button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: background-color 150ms ease,
+        color 150ms ease;
+}
+
+.user-chip button:hover {
+    background: var(--color-danger-bg);
+    color: var(--color-danger-text);
+}
+
+.user-options {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: var(--spacing-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.project-form .user-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.user-option:hover {
+    background: var(--color-background);
+}
+
+.user-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+}
+
+.user-option:has(input:checked) {
+    background: color-mix(in srgb,
+            var(--color-primary) 8%,
+            transparent);
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.user-options p {
+    padding: var(--spacing-3);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
 /* Form Buttons */
-.project-form form button {
+.project-form form>button {
     padding: 10px 16px;
     border: none;
     border-radius: var(--radius-md);
@@ -321,32 +392,32 @@
         transform 180ms ease;
 }
 
-.project-form form button:hover {
+.project-form form>button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    background-color: var(--color-primary-hover);
 }
 
-.project-form form button:active {
+.project-form form>button:active {
     transform: translateY(0);
     box-shadow: none;
 }
 
-.project-form form button[type="submit"] {
+.project-form form>button[type="submit"] {
     margin-top: var(--spacing-2);
     background: var(--color-primary);
     color: var(--color-white);
 }
 
-.project-form form button[type="submit"]:hover {
+.project-form form>button[type="submit"]:hover {
     background: var(--color-text);
 }
 
-.project-form form button[type="button"] {
+.project-form form>button[type="button"] {
     background: var(--color-neutral-bg);
     color: var(--color-neutral-text);
 }
 
-.project-form form button[type="button"]:hover {
+.project-form form>button[type="button"]:hover {
     background: var(--color-border);
 }
 
@@ -358,12 +429,29 @@
 
 /* Responsive Layout */
 @media (max-width: 640px) {
+    .projects-actions {
+        flex-direction: column;
+    }
+
+    .projects-actions-group {
+        width: 100%;
+    }
+
+    .add-project-btn {
+        width: 100%;
+    }
+
     .projects-page {
         padding: var(--spacing-1);
     }
 
     .projects-actions {
         padding: var(--spacing-2);
+        min-width: 0;
+    }
+
+    .projects-actions-group {
+        flex-wrap: nowrap;
     }
 
     .project-form {

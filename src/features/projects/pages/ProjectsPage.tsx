@@ -136,7 +136,6 @@ function ProjectsPage() {
                     </div>
 
                     <div className="projects-actions">
-
                         <div className="projects-actions-group">
                             <label htmlFor='selected-status'>Status</label>
                             <select

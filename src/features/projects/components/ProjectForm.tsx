@@ -6,8 +6,9 @@ import {
     type SetStateAction,
 } from 'react';
 
-import type { Project, ProjectStatus, DashboardContextType } from '../../../types';
+import type { Project, ProjectStatus, DashboardContextType, } from '../../../types';
 import { useOutletContext } from 'react-router';
+import { X } from 'lucide-react';
 
 interface ProjectFormProps {
     updateProjectData: Project | null;
@@ -20,7 +21,7 @@ interface ProjectFormData {
     description: string;
     status: ProjectStatus;
     dueDate: string;
-    assignedUserIds: string;
+    assignedUserIds: string[];
 }
 
 const initialState: ProjectFormData = {
@@ -28,7 +29,7 @@ const initialState: ProjectFormData = {
     description: '',
     status: 'planning',
     dueDate: '',
-    assignedUserIds: ''
+    assignedUserIds: []
 };
 
 const validStatuses: ProjectStatus[] = [
@@ -39,6 +40,8 @@ const validStatuses: ProjectStatus[] = [
     'cancelled'
 ];
 
+
+
 function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFormProps) {
     const [formData, setFormData] = useState<ProjectFormData>(() => {
         if (!updateProjectData) return initialState;
@@ -47,13 +50,30 @@ function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFor
             description: updateProjectData.description,
             status: updateProjectData.status,
             dueDate: updateProjectData.dueDate,
-            assignedUserIds: updateProjectData.assignedUserIds.join(', ')
+            assignedUserIds: updateProjectData.assignedUserIds
         };
     });
 
     const { tasksData, usersData } = useOutletContext<DashboardContextType>();
-
     const [error, setError] = useState('');
+    const [searchUser, setSearchUser] = useState("");
+
+
+    const filteredUsers = usersData.filter(user =>
+        user.name.toLowerCase().includes(searchUser.trim().toLowerCase())
+    );
+
+    const selectedUsers = usersData.filter(user =>
+        formData.assignedUserIds.includes(user.id)
+    );
+    const toggleUser = (userId: string) => {
+        setFormData(prev => ({
+            ...prev,
+            assignedUserIds: prev.assignedUserIds.includes(userId)
+                ? prev.assignedUserIds.filter(id => id !== userId)
+                : [...prev.assignedUserIds, userId]
+        }));
+    };
 
     const handleChange = (
         e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -79,7 +99,6 @@ function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFor
             assignedUserIds: [
                 ...new Set(
                     formData.assignedUserIds
-                        .split(',')
                         .map(id => id.trim())
                         .filter(Boolean)
                 )
@@ -228,18 +247,54 @@ function ProjectForm({ setProjectsData, onClose, updateProjectData }: ProjectFor
                     onChange={handleChange}
                     required
                 />
+                <div className="project-group">
+                    <label htmlFor="user-search">Assigned Users</label>
 
-                <label htmlFor="assignedUserIds">
-                    Assigned User IDs (comma-separated)
-                </label>
-                <input
-                    id="assignedUserIds"
-                    name="assignedUserIds"
-                    placeholder="user-101, user-102"
-                    value={formData.assignedUserIds}
-                    onChange={handleChange}
-                />
+                    <div className="selected-users">
+                        {selectedUsers.length === 0 && (
+                            <span>No users selected</span>
+                        )}
 
+                        {selectedUsers.map(user => (
+                            <div className="user-chip" key={user.id}>
+                                {user.name}
+
+                                <button
+                                    type="button"
+                                    onClick={() => toggleUser(user.id)}
+                                    aria-label={`Remove ${user.name}`}
+                                >
+                                    <X size={14} />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+
+                    <input
+                        id="user-search"
+                        type="search"
+                        placeholder="Search users..."
+                        value={searchUser}
+                        onChange={e => setSearchUser(e.target.value)}
+                    />
+
+                    <div className="user-options">
+                        {filteredUsers.map(user => (
+                            <label className="user-option" key={user.id}>
+                                <input
+                                    type="checkbox"
+                                    checked={formData.assignedUserIds.includes(user.id)}
+                                    onChange={() => toggleUser(user.id)}
+                                />
+                                {user.name}
+                            </label>
+                        ))}
+
+                        {filteredUsers.length === 0 && (
+                            <p>No users found.</p>
+                        )}
+                    </div>
+                </div>
                 <button type="submit">
                     {updateProjectData ? 'Update Project' : 'Add Project'}
                 </button>

@@ -1,14 +1,24 @@
 /* 1. Design tokens */
 :root {
-    /* Colors */
-    --color-primary: #1E3A5F;
-    --color-primary-hover: #31547C;
-    --color-background: #F8FAFC;
+    --color-background: #FCFCFC;
     --color-surface: #FFFFFF;
+    --color-border: #E1E4EB;
+    --color-input-border: #81899B;
+    --color-text-muted: #586174;
+    --color-text: #1C1C1C;
 
-    --color-text: #0B132B;
-    --color-text-muted: #64748B;
-    --color-border: #E2E8F0;
+    --color-primary-light: #EEF3FF;
+    --color-primary: #2448AE;
+    --color-primary-hover: #1C398C;
+    --color-primary-pressed: #162E71;
+
+    --color-accent-light: #F4F7CC;
+    --color-accent: #BFCC0F;
+    --color-accent-text: #636B08;
+
+    --color-on-primary: var(--color-surface);
+    --color-on-accent: var(--color-text);
+    --color-focus: var(--color-primary);
 
     --color-success: #16A34A;
     --color-warning: #D97706;
@@ -36,7 +46,6 @@
     /* Additional colors */
     --color-white: #FFFFFF;
     --color-text-inverse: #FFFFFF;
-    --color-primary-light: #DBEAFE;
 
 
     /* Badge colors */

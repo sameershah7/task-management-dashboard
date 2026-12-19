@@ -2,6 +2,8 @@
     min-height: 100vh;
     display: grid;
     grid-template-columns: 240px 1fr;
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 
 .dashboard-main {
@@ -19,13 +21,17 @@
     padding: var(--spacing-6);
     background-color: var(--color-background);
     min-width: 0;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
     box-sizing: border-box;
 }
 
 /* Sidebar */
 .sidebar {
-    background-color: var(--color-primary);
+    background-color: var(--color-surface);
     padding: var(--spacing-2);
+    color: var(--color-text);
+    border-right: 1px solid var(--color-border);
     transition: transform 250ms ease;
 }
 
@@ -41,8 +47,8 @@
 
 .sidebar .sidebar-brand h2 {
     padding: var(--spacing-2);
-    color: var(--color-text-inverse);
     margin: 0;
+    color: var(--color-primary);
     font-size: 1.5rem;
 }
 
@@ -63,25 +69,28 @@
     height: 44px;
     display: flex;
     gap: var(--spacing-3);
+    color: var(--color-text-muted);
     align-items: center;
-    color: var(--color-primary-light);
     padding: 0 var(--spacing-2);
     border-radius: var(--radius-md);
+    transition: bacground-color 150ms ease,
+        color 150ms ease;
 }
 
 .sidebar ul li a.active {
-    background-color: var(--color-white);
-    color: var(--color-primary);
+    color: var(--color-text);
+    background-color: var(--color-primary-light);
     font-weight: var(--font-weight-heading);
 }
 
 .sidebar ul li a:focus-visible {
-    outline: 2px solid var(--color-white);
+    outline: 2px solid var(--color-foucste);
     outline-offset: 2px;
 }
 
 .sidebar ul li a:hover:not(.active) {
-    background-color: var(--color-primary-hover);
+    color: var(--color-primary-hover);
+    background-color: var(--color-background);
 }
 
 
@@ -96,13 +105,17 @@
         grid-template-columns: 1fr;
     }
 
+    .dashboard-content {
+        padding: var(--spacing-2);
+    }
+
     .sidebar-close {
         display: inline-flex;
         cursor: pointer;
-        background: transparent;
         height: 44px;
         width: 44px;
-        color: var(--color-primary-light);
+        color: var(--color-text-musted);
+        background-color: transparent;
         border: none;
         align-items: center;
         justify-content: center;
@@ -129,10 +142,11 @@
 
     .sidebar-close:hover {
         background-color: var(--color-primary-hover);
+        color: var(--color-primary);
     }
 
     .sidebar-close:focus-visible {
-        outline: 2px solid var(--color-white);
+        outline: 2px solid var(--color-focus);
         outline-offset: 2px;
     }
 

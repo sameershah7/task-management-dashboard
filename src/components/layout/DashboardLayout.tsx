@@ -1,4 +1,4 @@
-import { Outlet } from "react-router"
+import { Outlet, useLocation } from "react-router"
 import { useEffect, useRef, useState } from 'react';
 
 import type { Project, Task, User } from '../../types';
@@ -42,6 +42,15 @@ function DashboardLayout() {
     );
     const menuButtonRef = useRef<HTMLButtonElement>(null)
     const wasSideBarOpen = useRef(false)
+
+    //SearchQuery empty at navigation
+    const { pathname } = useLocation();
+    const [previousPath, setPreviousPath] = useState(pathname)
+
+    if (previousPath !== pathname) {
+        setPreviousPath(pathname)
+        setSearchQuery("")
+    }
 
     // For Saving Data
     useEffect(() => {
