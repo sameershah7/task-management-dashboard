@@ -31,7 +31,7 @@ function ActivitChart() {
     return (
         <section className="activity-chart">
             <h3>Task Activity</h3>
-            <p>Containing Task completion over the last 7 days.</p>
+            <p>Sample task activity over seven days.</p>
 
             <ResponsiveContainer
                 width="100%"

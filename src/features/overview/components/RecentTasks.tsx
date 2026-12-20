@@ -27,7 +27,7 @@ function RecentTasks() {
     const { projectsData, tasksData, usersData, searchQuery } = useOutletContext<DashboardContextType>()
 
     const filteredData = tasksData.filter(task =>
-        task.title.includes(searchQuery)
+        task.title.trim().toLowerCase().includes(searchQuery.trim().toLocaleLowerCase())
     )
     return (
         <section className="recent-tasks">
@@ -39,7 +39,6 @@ function RecentTasks() {
                         <div className="tasks-empty-state">
                             <h2>No matching tasks found</h2>
                             <p>Try a different search term.</p>
-                            <p>Try adjusting your search or filters.</p>
                         </div>
                     )
                     :

@@ -3,7 +3,7 @@ import RecentTasks from "../components/RecentTasks";
 import StatsCard from "../components/StatsCard";
 import "./overview.css"
 
-import { type DashboardContextType } from "../../../types";
+import { type DashboardContextType, type Project, type Task, type User } from "../../../types";
 
 import {
     FolderKanban,
@@ -29,12 +29,73 @@ function OverviewPage() {
     const { projectsData, tasksData, usersData } = useOutletContext<DashboardContextType>()
 
 
-    const completedTasks = tasksData.filter(task => task.status === "completed")
+    const percentage = (total: number, completed: number): number => {
+        if (total <= 0) return 0;
+        return Math.round((completed / total) * 100);
+    };
+
+    const tasks = (tasks: Task[]) => {
+        const total = tasks.length;
+        let completed = 0;
+        let currentActive = 0
+
+        tasks.map(task => {
+            if (task.status === "completed") {
+                completed++;
+            }
+            else if (task.status === "in-progress") {
+                currentActive++;
+            }
+        });
+
+        return {
+            total,
+            completed,
+            currentActive
+        }
+    }
+
+
+    const Projects = (projects: Project[]) => {
+        const total = projects.length;
+        let completedThisMonth = 0;
+
+        projects.map(project => {
+            if (project.status === "completed"
+                && new Date(project.dueDate).getMonth() === new Date().getMonth()) {
+                completedThisMonth++;
+            }
+        })
+        return {
+            total,
+            completedThisMonth
+        }
+
+    }
+
+    const users = (users: User[], projects?: Project[]) => {
+        const total = users.length
+
+        if (!projects) return { total }
+
+        const activeIds = new Set(
+            projects
+                .filter((p) => p.status !== "completed")
+                .flatMap((p) => p.assignedUserIds)
+        );
+        const activeUsers = users.filter((u) => activeIds.has(u.id)).length;
+
+        return {
+            total,
+            activeUsers
+        }
+    }
+
     const stats: StatsItem[] = [
         {
             title: 'Total Projects',
-            value: projectsData.length,
-            description: '3 completed this month',
+            value: Projects(projectsData).total,
+            description: `${Projects(projectsData).completedThisMonth} completed this month`,
             icon: FolderKanban,
             trend: {
                 value: '+12%',
@@ -43,8 +104,8 @@ function OverviewPage() {
         },
         {
             title: 'Total Tasks',
-            value: tasksData.length,
-            description: '42 currently active',
+            value: tasks(tasksData).total,
+            description: `${tasks(tasksData).currentActive} currently active`,
             icon: ListTodo,
             trend: {
                 value: '+8%',
@@ -53,8 +114,11 @@ function OverviewPage() {
         },
         {
             title: 'Completed Tasks',
-            value: completedTasks.length,
-            description: '67% completion rate',
+            value: tasks(tasksData).completed,
+            description: `${percentage(
+                tasks(tasksData).total,
+                tasks(tasksData).completed)
+                }% completion rate`,
             icon: CheckCircle2,
             trend: {
                 value: '+5%',
@@ -63,8 +127,8 @@ function OverviewPage() {
         },
         {
             title: 'Team Members',
-            value: usersData.length,
-            description: '4 active right now',
+            value: users(usersData).total,
+            description: `${users(usersData, projectsData).activeUsers ?? "0"} active right now`,
             icon: Users,
         },
     ];
